@@ -184,6 +184,7 @@ export default function (conf) {
 
   conf.addPassthroughCopy({ "src/styles/site.css": "assets/site.css" });
   conf.addPassthroughCopy({ "src/scripts/main.js": "assets/main.js" });
+  conf.addPassthroughCopy({ "src/scripts/analytics.js": "assets/analytics.js" });
 
   conf.addWatchTarget("./src/styles/");
   conf.addWatchTarget("./src/scripts/");

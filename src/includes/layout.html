@@ -58,15 +58,8 @@
     <link rel="stylesheet" href="/css/components/promo-grid.css" />
     <link rel="stylesheet" href="/css/components/search.css" />
     <link rel="stylesheet" href="/assets/site.css" />
-    {%- if not isDev %}
-    <!-- Google Tag Manager: контейнер со старого сайта, только в продовой сборке -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5ZXBQ6GK');</script>
-    {%- endif %}
   </head>
   <body class="ids">
-    {%- if not isDev %}
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5ZXBQ6GK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    {%- endif %}
     {% include "header.html" %}
     <main>{{ content | safe }}</main>
     {% include "footer.html" %}
@@ -81,5 +74,43 @@
     <script src="/js/compare.js"></script>
     <script src="/js/search.js"></script>
     <script src="/assets/main.js"></script>
+    {%- if not isDev and analytics.posthog.token %}
+    {#- Аналитика (PostHog): только в продовой сборке и только при заданном токене
+        (src/data/analytics.js). Контекст страницы — для свойств всех событий:
+        тип страницы, язык, у публикации — слаг, статус и теги из publications.js.
+        Сам скрипт PostHog грузит и события вешает src/scripts/analytics.js -#}
+    {%- set pub = publications | pub(page.fileSlug) %}
+    {%- set stem = page.filePathStem %}
+    {%- if stem == '/index' %}{% set pageType = 'home' %}
+    {%- elif stem == '/publications' %}{% set pageType = 'publications' %}
+    {%- elif stem == '/people' %}{% set pageType = 'people' %}
+    {%- elif stem == '/404' %}{% set pageType = 'not-found' %}
+    {%- elif stem == '/design-system' %}{% set pageType = 'design-system' %}
+    {%- elif pub %}{% set pageType = 'publication' %}
+    {%- else %}{% set pageType = 'other' %}{% endif %}
+    <script>
+      window.shiftAnalytics = {
+        hosts: {{ analytics.hosts | dump | safe }},
+        token: {{ analytics.posthog.token | dump | safe }},
+        apiHost: {{ analytics.posthog.apiHost | dump | safe }},
+        assetsHost: {{ analytics.posthog.assetsHost | dump | safe }},
+        uiHost: {{ analytics.posthog.uiHost | dump | safe }},
+        page: {
+          type: {{ pageType | dump | safe }},
+          lang: {{ lang | dump | safe }}
+          {%- if pub %},
+          slug: {{ pub.slug | dump | safe }},
+          status: {{ pub.status | dump | safe }},
+          teams: {{ pub.teams | dump | safe }},
+          markets: {{ pub.markets | dump | safe }},
+          areas: {{ pub.areas | dump | safe }},
+          collections: {{ pub.collections | dump | safe }},
+          authors: {{ pub.authors | dump | safe }}
+          {%- endif %}
+        }
+      };
+    </script>
+    <script src="/assets/analytics.js"></script>
+    {%- endif %}
   </body>
 </html>
