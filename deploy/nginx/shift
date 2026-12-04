@@ -1,8 +1,10 @@
 # /etc/nginx/sites-available/shift — новый Shift (статика Eleventy) на shift.dodobrands.io.
-# Копия того, что стоит на сервере 5.53.124.232; править здесь и переносить руками
-# (nginx -t && systemctl reload nginx). Карты $shift_redirect и $locale_redirect —
-# в /etc/nginx/conf.d/ (shift-redirects.conf кладёт CI, shift-locale.conf — руками).
-# Строки «managed by Certbot» — как были у старого конфига: сертификат общий с design.dodobrands.io.
+# Источник правды — этот файл; на сервер переносится руками (nginx -t && systemctl reload nginx).
+# Стоит на ташкентском сервере (157.22.213.168). На старом VDS 5.53.124.232 до его отключения
+# остаётся прежняя версия: с переменной $locale_redirect и общим сертификатом design.dodobrands.io.
+# Карты $shift_redirect и $shift_locale_redirect — в /etc/nginx/conf.d/
+# (shift-redirects.conf кладёт CI, shift-locale.conf — руками).
+# Сертификат — отдельный shift.dodobrands.io (перенесён со старого сервера вместе с аккаунтом certbot).
 
 server {
   server_name shift.dodobrands.io;
@@ -17,7 +19,7 @@ server {
   if ($shift_redirect) { return 301 $shift_redirect; }
 
   # Выбранный язык из куки _int_locale
-  if ($locale_redirect) { return 302 $locale_redirect$is_args$args; }
+  if ($shift_locale_redirect) { return 302 $shift_locale_redirect$is_args$args; }
 
   error_page 404 /404.html;
 
@@ -58,8 +60,8 @@ server {
     text/xml;
 
   listen 443 ssl; # managed by Certbot
-  ssl_certificate /etc/letsencrypt/live/design.dodobrands.io/fullchain.pem; # managed by Certbot
-  ssl_certificate_key /etc/letsencrypt/live/design.dodobrands.io/privkey.pem; # managed by Certbot
+  ssl_certificate /etc/letsencrypt/live/shift.dodobrands.io/fullchain.pem; # managed by Certbot
+  ssl_certificate_key /etc/letsencrypt/live/shift.dodobrands.io/privkey.pem; # managed by Certbot
   include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
   ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
 }

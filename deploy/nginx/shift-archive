@@ -1,7 +1,8 @@
-# /etc/nginx/sites-available/shift-archive — старый Shift (Express на pm2 «prod»,
-# порт 3001, код в /var/www/prod, деплой из репозитория intuition-team/dbdt по тегу v*)
-# на shift-archive.intuition.team. Копия того, что стоит на сервере 5.53.124.232;
-# править здесь и переносить руками. TLS-строки добавляет certbot --nginx -d shift-archive.intuition.team.
+# /etc/nginx/sites-available/shift-archive — старый Shift на shift-archive.intuition.team:
+# Express на Node 12, порт 3001, код в /var/www/shift-archive на ташкентском сервере
+# (юнит systemd shift-archive, пользователь shift-archive), деплой из репозитория
+# intuition-team/dbdt по тегу v*. Источник правды — этот файл; на сервер переносится руками.
+# Сертификат перенесён со старого сервера, продлевает certbot (authenticator nginx).
 
 server {
   server_name shift-archive.intuition.team;
