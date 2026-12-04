@@ -63,6 +63,14 @@ export default [
         ru: "Этапы работы над роликом: продюсирование, пред- и постпродакшн, проведение съемок.",
         en: "Stages of clip making: production, pre- and post-production, filming."
       }
+    },
+    {
+      kind: "market", slug: "mena", size: "S", color: "orange",
+      title: { ru: "Додо Пицца MENA", en: "Dodo Pizza MENA" },
+      description: {
+        ru: "Материалы для креативных команд сети Додо Пицца в регионе MENA.",
+        en: "Materials for the creative teams of the Dodo Pizza network in the MENA region."
+      }
     }
   ],
   [
@@ -92,14 +100,6 @@ export default [
       description: {
         ru: "Инструкции для партнеров по локальной адаптации макетов. Помогут отредактировать и сохранить макеты для печати.",
         en: "Instructions for partners on how to customize layouts locally. The guide helps to edit and save layouts for printing."
-      }
-    },
-    {
-      kind: "market", slug: "mena", size: "S", color: "orange",
-      title: { ru: "Додо Пицца MENA", en: "Dodo Pizza MENA" },
-      description: {
-        ru: "Материалы для креативных команд сети Додо Пицца в регионе MENA.",
-        en: "Materials for the creative teams of the Dodo Pizza network in the MENA region."
       }
     }
   ]
