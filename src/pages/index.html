@@ -2,7 +2,8 @@
 title: Shift
 searchIndex: false
 ---
-{#- Главная (не то же, что /publications/): поиск-пилюля, блок «Новое» (перед ним
+{#- Главная (не то же, что /publications/): поиск-пилюля, короткий текст
+    «что такое Shift» (со старой главной), блок «Новое» (перед ним
     pubs-table.js вставляет «Всегда под рукой» — пины читателя из localStorage),
     под таблицей пилюля «Все публикации», затем сетка промоблоков в широком
     враппере (подборки + рынок MENA, src/data/promo.js), блок «Люди» и контакты.
@@ -10,6 +11,11 @@ searchIndex: false
 {%- set prefix = '/en' if lang == 'en' else '' -%}
 <div class="ids__space XL"></div>
 <div class="ids__wrapper">
+  <p class="home-intro">
+    {%- if lang == 'ru' %}Здесь собраны материалы для креативных команд: пошаговые инструкции, методология и общие принципы проектирования, гайдлайны и политики брендов. Начните вводить нужную тему в поиске.
+    {%- else %}This site contains materials for creative teams: step by step instructions, methodology and general design principles, guidelines and brand policies. Start typing the topic you need in the search.{% endif %}
+  </p>
+
   {%- set searchMod = 'search--large' %}
   {%- include "search.html" %}
 

@@ -29,7 +29,9 @@
   /* Скругление — сквирклом через класс .ids__rounded в разметке,
      радиус переопределяем локально */
   --ids__radius: 2.9em;
-  padding: 0.85em 1.2em 1em;
+  /* +6px к прежним 0.85/1.2/1em: после увеличения скругления текст
+     визуально прилипал к краю шейпа */
+  padding: calc(0.85em + 6px) calc(1.2em + 6px) calc(1em + 6px);
   background: var(--shift__promo-gray);
   color: var(--ids__text);
   text-decoration: none;
