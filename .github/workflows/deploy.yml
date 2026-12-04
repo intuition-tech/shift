@@ -12,6 +12,8 @@
 # он владеет /var/www/shift и файлом карты, а sudo без пароля у него ровно на
 # nginx -t и systemctl reload nginx (/etc/sudoers.d/admin-deploy). Файл карты пишется
 # на месте (--inplace): создавать временные файлы в /etc/nginx/conf.d admin не может.
+# Карта сравнивается по содержимому (--checksum, без --archive): время файла после
+# checkout всегда новое, и сравнение по времени перечитывало бы nginx при каждом деплое.
 name: Deploy
 
 on:
@@ -58,7 +60,7 @@ jobs:
       - name: Upload redirects and reload nginx if changed
         run: |
           for target in $TARGETS; do
-            changed=$(rsync -e "ssh -i ~/.ssh/key" --archive --inplace --itemize-changes \
+            changed=$(rsync -e "ssh -i ~/.ssh/key" --checksum --inplace --itemize-changes \
               deploy/nginx/shift-redirects.conf "$target:/etc/nginx/conf.d/shift-redirects.conf")
             if [ -n "$changed" ]; then
               echo "$target: карта редиректов изменилась — перечитываем nginx"
