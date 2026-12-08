@@ -1,0 +1,80 @@
+# /etc/nginx/sites-available/shift-preview — превью Shift на shift.dev.intuition.team:
+# сборка любой ветки, которую выложил .github/workflows/preview.yml, в /var/www/shift-preview.
+# Тот же конфиг, что deploy/nginx/shift, отличия: имя, папка, логи, сертификат и noindex.
+# Карты редиректов общие с боевым сайтом ($shift_redirect — из main, не из ветки превью).
+# Источник правды — этот файл; на сервер переносится руками (nginx -t && systemctl reload nginx).
+
+server {
+  server_name shift.dev.intuition.team;
+
+  root        /var/www/shift-preview;
+  index       index.html;
+  access_log  /var/log/nginx/shift-preview.access.log;
+  error_log   /var/log/nginx/shift-preview.error.log;
+
+  # Старые адреса → новые (карта из publications.js). Раньше куки, чтобы
+  # старая ссылка сразу вела на новый адрес, а язык довыбирался следующим шагом.
+  if ($shift_redirect) { return 301 $shift_redirect; }
+
+  # Выбранный язык из куки _int_locale
+  if ($shift_locale_redirect) { return 302 $shift_locale_redirect$is_args$args; }
+
+  error_page 404 /404.html;
+
+  # Превью не индексируем. Заголовок повторён в location со своим add_header:
+  # nginx не наследует add_header туда, где объявлен свой.
+  add_header X-Robots-Tag "noindex, nofollow" always;
+
+  # Зипы логотипов: на них ведут абсолютные ссылки shift.dodobrands.io/cdn/… из гайдов
+  location /cdn/ {
+    alias /var/www/cdn/;
+  }
+
+  # Шрифты, стили, скрипты и картинки живут по стабильным путям — кэш на неделю
+  location ~* \.(css|js|woff2?|ttf|otf|png|jpe?g|gif|svg|webp|avif|mp4|webm|ico)$ {
+    expires 7d;
+    add_header Cache-Control "public";
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    try_files $uri =404;
+  }
+
+  location / {
+    try_files $uri $uri/ =404;
+  }
+
+  gzip              on;
+  gzip_http_version 1.1;
+  gzip_vary         on;
+  gzip_min_length   128;
+  gzip_comp_level   6;
+  gzip_proxied      any;
+  gzip_types
+    application/javascript
+    application/json
+    application/xml
+    application/xhtml+xml
+    application/vnd.ms-fontobject
+    application/x-font-ttf
+    font/opentype
+    image/svg+xml
+    image/x-icon
+    text/css
+    text/plain
+    text/xml;
+
+  listen 443 ssl; # managed by Certbot
+  ssl_certificate /etc/letsencrypt/live/shift.dev.intuition.team/fullchain.pem; # managed by Certbot
+  ssl_certificate_key /etc/letsencrypt/live/shift.dev.intuition.team/privkey.pem; # managed by Certbot
+  include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+  ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+
+server {
+  if ($host = shift.dev.intuition.team) {
+    return 301 https://$host$request_uri;
+  } # managed by Certbot
+
+  server_name shift.dev.intuition.team;
+  listen 80;
+  return 404; # managed by Certbot
+}

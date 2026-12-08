@@ -1,0 +1,79 @@
+# Превью: сборка любой ветки на https://shift.dev.intuition.team.
+# Запускается только вручную:
+#
+#   gh workflow run preview.yml -f branch=<ветка>
+#
+# или кнопкой Run workflow на странице Actions. Ветка должна быть запушена.
+# Превью одно на всех: новая выкладка заменяет предыдущую. Какая ветка и какой
+# коммит сейчас лежат — https://shift.dev.intuition.team/preview.txt
+#
+# Workflow всегда берётся из main, а ветка передаётся параметром — так превью
+# собирается и из веток, которые ответвились до появления этого файла.
+#
+# Сервер и ключ те же, что у боевого деплоя (deploy.yml): admin на сервере
+# shift.dodobrands.io, папка /var/www/shift-preview. Хост — имя боевого сайта:
+# превью живёт на той же машине. nginx — deploy/nginx/shift-preview; карта
+# редиректов старых адресов на превью боевая, из main.
+name: Preview
+
+run-name: Превью — ${{ inputs.branch }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Ветка, которую выложить на превью
+        required: true
+        default: main
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      HOST: shift.dodobrands.io
+      USER: admin
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Stamp
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          {
+            echo "branch: $BRANCH"
+            echo "commit: $(git rev-parse HEAD)"
+            echo "subject: $(git log -1 --format=%s)"
+            echo "built: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > site/preview.txt
+
+      - name: SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/key
+          chmod 600 ~/.ssh/key
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload preview
+        run: |
+          rsync -e "ssh -i ~/.ssh/key" --archive --compress --delete \
+            site/ "$USER@$HOST:/var/www/shift-preview/"
+
+      - name: Summary
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          echo "Ветка \`$BRANCH\` ($(git rev-parse --short HEAD)) выложена: https://shift.dev.intuition.team/" >> "$GITHUB_STEP_SUMMARY"

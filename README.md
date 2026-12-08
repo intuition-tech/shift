@@ -109,10 +109,29 @@ site/                # результат сборки (в гитигноре)
 Конфиги nginx — в `deploy/nginx/`, это источник правды; править здесь и переносить на сервер руками (`nginx -t && systemctl reload nginx`; `nginx -t` обязателен — на сервере боевой `arutyunov.info`):
 
 - `shift` → `/etc/nginx/sites-available/shift` — статика из `/var/www/shift`, `error_page 404`, зипы логотипов из `/var/www/cdn/` (на них ведут абсолютные ссылки `shift.dodobrands.io/cdn/…` из гайдов), кэш статики на неделю, две строки с `if`: редирект старых адресов и редирект по куке языка;
+- `shift-preview` → `/etc/nginx/sites-available/shift-preview` — превью на `shift.dev.intuition.team` из `/var/www/shift-preview`: тот же конфиг, что `shift`, плюс `noindex` (см. «Превью»);
 - `shift-archive` → `/etc/nginx/sites-available/shift-archive` — прокси на старый Express (`127.0.0.1:3001`), `noindex` и `Disallow: /`, чтобы поиск переехал на новый домен;
 - `shift-locale.conf` → `/etc/nginx/conf.d/` — карты `map` для редиректа по куке `_int_locale` (перенос из arutyunov.info с обратным префиксом: там `/ru`, здесь `/en`; переменные с префиксом `$shift_locale_`, потому что рядом стоит такой же файл arutyunov.info, а переменные `map` общие на весь сервер): en-кука на странице без `/en` → `/en` + путь, ru-кука под `/en` → без префикса; файлы с расширением не трогаются;
 - `00-map-hash.conf` → `/etc/nginx/conf.d/` — `map_hash_bucket_size 128` для карты редиректов; отдельным файлом с `00-`, потому что nginx принимает директиву только до первого `map` в `http {}`;
 - `shift-redirects.conf` → `/etc/nginx/conf.d/` — **генерируется** `node tools/make-redirects.mjs`, не править руками, коммитится, кладёт CI. Карта `$uri → $shift_redirect`: старые адреса `/раздел/slug` → `/slug/` из `oldUrl` в `publications.js` (заглушка и перенесённый гайд живут по одному адресу, так что перенос гайда карту не меняет), `/author/<slug>` → `/publications/?author=…`, `/topic/<тема>` → фильтр новой таксономии (ручная карта в генераторе), `/glossary/*` → `/glossary/`; всё в четырёх вариантах — с `/en` и без, со слэшем и без. Что в карту не попало, получает 404 со ссылкой на архив.
+
+## Превью
+
+https://shift.dev.intuition.team — место, где можно показать любую ветку до того, как она попадёт на боевой сайт. Превью одно на всех: новая выкладка заменяет предыдущую. Что сейчас лежит (ветка, коммит, время сборки) — https://shift.dev.intuition.team/preview.txt.
+
+Выложить ветку:
+
+```
+git push -u origin <ветка>
+gh workflow run preview.yml -f branch=<ветка>
+gh run watch $(gh run list --workflow=preview.yml --limit 1 --json databaseId -q '.[0].databaseId')
+```
+
+То же кнопкой: Actions → Preview → Run workflow, в поле — имя ветки. На превью попадает то, что запушено, а не то, что лежит локально: незакоммиченные правки и непушнутые коммиты в сборку не войдут.
+
+Как устроено: `.github/workflows/preview.yml` запускается только вручную, берёт ветку из параметра `branch`, собирает её (`npm ci`, `npm run build`) и кладёт rsync в `/var/www/shift-preview/` на том же сервере и тем же ключом, что боевой деплой. Сам workflow всегда берётся из `main`, поэтому превью работает и для веток, которые ответвились раньше него. Пуш в `main` превью не трогает — после мержа на нём остаётся последняя выложенная ветка.
+
+Чем превью отличается от боевого сайта: закрыто от индексации (`X-Robots-Tag: noindex`), события в PostHog не уходят (хоста нет в `hosts` в `src/data/analytics.js`), карта редиректов старых адресов — боевая, из `main`, а не из ветки. Конфиг nginx — `deploy/nginx/shift-preview`.
 
 ## Аналитика
 
