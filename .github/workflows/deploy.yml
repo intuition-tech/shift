@@ -3,12 +3,11 @@
 # Карта редиректов deploy/nginx/shift-redirects.conf едет в /etc/nginx/conf.d/;
 # если она изменилась, nginx перечитывает конфиг.
 #
-# Переезд (декабрь 2026): пока Dodo не сменили A-запись shift.dodobrands.io, сайт
-# выкладывается на оба сервера по IP — старый VDS (root) и ташкентский (admin).
-# После смены DNS в TARGETS остаётся один: admin@shift.dodobrands.io.
+# Цель задана именем домена, не адресом: деплой идёт туда, куда смотрит DNS,
+# и при смене адреса сервера править здесь нечего.
 #
 # Секрет SSH_KEY — приватный ключ ed25519 только для этого деплоя (комментарий
-# github-actions-shift). На ташкентском сервере его публичная половина лежит у admin:
+# github-actions-shift). Его публичная половина лежит на сервере у admin:
 # он владеет /var/www/shift и файлом карты, а sudo без пароля у него ровно на
 # nginx -t и systemctl reload nginx (/etc/sudoers.d/admin-deploy). Файл карты пишется
 # на месте (--inplace): создавать временные файлы в /etc/nginx/conf.d admin не может.
@@ -28,7 +27,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      TARGETS: root@5.53.124.232 admin@157.22.213.168
+      HOST: shift.dodobrands.io
+      USER: admin
     steps:
       - uses: actions/checkout@v4
 
@@ -45,27 +45,20 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_KEY }}" > ~/.ssh/key
           chmod 600 ~/.ssh/key
-          for target in $TARGETS; do
-            ssh-keyscan -H "${target#*@}" >> ~/.ssh/known_hosts 2>/dev/null
-          done
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
       - name: Upload site
         run: |
-          for target in $TARGETS; do
-            echo "→ $target"
-            rsync -e "ssh -i ~/.ssh/key" --archive --compress --delete \
-              site/ "$target:/var/www/shift/"
-          done
+          rsync -e "ssh -i ~/.ssh/key" --archive --compress --delete \
+            site/ "$USER@$HOST:/var/www/shift/"
 
       - name: Upload redirects and reload nginx if changed
         run: |
-          for target in $TARGETS; do
-            changed=$(rsync -e "ssh -i ~/.ssh/key" --checksum --inplace --itemize-changes \
-              deploy/nginx/shift-redirects.conf "$target:/etc/nginx/conf.d/shift-redirects.conf")
-            if [ -n "$changed" ]; then
-              echo "$target: карта редиректов изменилась — перечитываем nginx"
-              ssh -i ~/.ssh/key "$target" 'sudo nginx -t && sudo systemctl reload nginx'
-            else
-              echo "$target: карта редиректов не менялась"
-            fi
-          done
+          changed=$(rsync -e "ssh -i ~/.ssh/key" --checksum --inplace --itemize-changes \
+            deploy/nginx/shift-redirects.conf "$USER@$HOST:/etc/nginx/conf.d/shift-redirects.conf")
+          if [ -n "$changed" ]; then
+            echo "Карта редиректов изменилась — перечитываем nginx"
+            ssh -i ~/.ssh/key "$USER@$HOST" 'sudo nginx -t && sudo systemctl reload nginx'
+          else
+            echo "Карта редиректов не менялась"
+          fi

@@ -100,15 +100,17 @@ site/                # результат сборки (в гитигноре)
 
 ## Хостинг и деплой
 
-Сайт живёт на VPS 5.53.124.232 (nginx, тот же сервер, где старый Shift) под `shift.dodobrands.io` — DNS домена указывал на этот сервер ещё при старом сайте, поэтому переезд сделан целиком на сервере. Старый сайт (репозиторий intuition-team/dbdt, Express) остался там же под `shift-archive.intuition.team`; на него ведут `oldUrl` в `publications.js` и ссылка с 404.
+Сайт живёт на сервере в Ташкенте (облако Selectel, `157.22.213.168`, там же `arutyunov.info`) под `shift.dodobrands.io`; переехал туда со старого VDS в декабре 2026, чтобы открываться и из России, и из-за границы, и через VPN. Зона `dodobrands.io` — в Azure DNS у Dodo: запись `A shift` меняют их админы, поэтому смена адреса сервера — это просьба к ним. Устройство сервера, доступы и сценарии (блокировка адреса, новый сайт) — в скилле `infra`.
 
-Пуш в `main` → `.github/workflows/deploy.yml`: `npm ci`, `npm run build`, rsync `site/` от root в `/var/www/shift/` (секрет `SSH_KEY` — отдельный ключ ed25519 для деплоя, его публичная половина в `/root/.ssh/authorized_keys`). Туда же едет карта редиректов; если она изменилась, nginx перечитывает конфиг.
+Старый сайт (репозиторий intuition-team/dbdt, Express на Node 12) живёт на том же сервере под `shift-archive.intuition.team`: юнит systemd `shift-archive`, код в `/var/www/shift-archive`; на него ведут `oldUrl` в `publications.js` и ссылка с 404. Зипы логотипов (`/var/www/cdn`, в репозитории их нет) оба сайта отдают по `/cdn/`.
 
-Конфиги nginx — в `deploy/nginx/`, это копии того, что стоит на сервере; править здесь и переносить руками (`nginx -t && systemctl reload nginx`):
+Пуш в `main` → `.github/workflows/deploy.yml`: `npm ci`, `npm run build`, rsync `site/` под `admin` на `shift.dodobrands.io` в `/var/www/shift/` (секрет `SSH_KEY` — отдельный ключ ed25519 для деплоя, его публичная половина в `/home/admin/.ssh/authorized_keys`). Туда же едет карта редиректов; если её содержимое изменилось, nginx перечитывает конфиг — у `admin` на это sudo без пароля ровно на `nginx -t` и `systemctl reload nginx`.
+
+Конфиги nginx — в `deploy/nginx/`, это источник правды; править здесь и переносить на сервер руками (`nginx -t && systemctl reload nginx`; `nginx -t` обязателен — на сервере боевой `arutyunov.info`):
 
 - `shift` → `/etc/nginx/sites-available/shift` — статика из `/var/www/shift`, `error_page 404`, зипы логотипов из `/var/www/cdn/` (на них ведут абсолютные ссылки `shift.dodobrands.io/cdn/…` из гайдов), кэш статики на неделю, две строки с `if`: редирект старых адресов и редирект по куке языка;
-- `shift-archive` → `/etc/nginx/sites-available/shift-archive` — прокси на старый Express (порт 3001), `noindex` и `Disallow: /`, чтобы поиск переехал на новый домен;
-- `shift-locale.conf` → `/etc/nginx/conf.d/` — карты `map` для редиректа по куке `_int_locale` (перенос из arutyunov.info с обратным префиксом: там `/ru`, здесь `/en`): en-кука на странице без `/en` → `/en` + путь, ru-кука под `/en` → без префикса; файлы с расширением не трогаются;
+- `shift-archive` → `/etc/nginx/sites-available/shift-archive` — прокси на старый Express (`127.0.0.1:3001`), `noindex` и `Disallow: /`, чтобы поиск переехал на новый домен;
+- `shift-locale.conf` → `/etc/nginx/conf.d/` — карты `map` для редиректа по куке `_int_locale` (перенос из arutyunov.info с обратным префиксом: там `/ru`, здесь `/en`; переменные с префиксом `$shift_locale_`, потому что рядом стоит такой же файл arutyunov.info, а переменные `map` общие на весь сервер): en-кука на странице без `/en` → `/en` + путь, ru-кука под `/en` → без префикса; файлы с расширением не трогаются;
 - `00-map-hash.conf` → `/etc/nginx/conf.d/` — `map_hash_bucket_size 128` для карты редиректов; отдельным файлом с `00-`, потому что nginx принимает директиву только до первого `map` в `http {}`;
 - `shift-redirects.conf` → `/etc/nginx/conf.d/` — **генерируется** `node tools/make-redirects.mjs`, не править руками, коммитится, кладёт CI. Карта `$uri → $shift_redirect`: старые адреса `/раздел/slug` → `/slug/` из `oldUrl` в `publications.js` (заглушка и перенесённый гайд живут по одному адресу, так что перенос гайда карту не меняет), `/author/<slug>` → `/publications/?author=…`, `/topic/<тема>` → фильтр новой таксономии (ручная карта в генераторе), `/glossary/*` → `/glossary/`; всё в четырёх вариантах — с `/en` и без, со слэшем и без. Что в карту не попало, получает 404 со ссылкой на архив.
 

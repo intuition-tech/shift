@@ -1,10 +1,9 @@
 # /etc/nginx/sites-available/shift — новый Shift (статика Eleventy) на shift.dodobrands.io.
-# Источник правды — этот файл; на сервер переносится руками (nginx -t && systemctl reload nginx).
-# Стоит на ташкентском сервере (157.22.213.168). На старом VDS 5.53.124.232 до его отключения
-# остаётся прежняя версия: с переменной $locale_redirect и общим сертификатом design.dodobrands.io.
+# Источник правды — этот файл; на сервер переносится руками (nginx -t && systemctl reload nginx —
+# на том же сервере боевой arutyunov.info, без nginx -t не перечитывать).
 # Карты $shift_redirect и $shift_locale_redirect — в /etc/nginx/conf.d/
 # (shift-redirects.conf кладёт CI, shift-locale.conf — руками).
-# Сертификат — отдельный shift.dodobrands.io (перенесён со старого сервера вместе с аккаунтом certbot).
+# Сертификат — отдельный shift.dodobrands.io, продлевает certbot (authenticator nginx).
 
 server {
   server_name shift.dodobrands.io;
