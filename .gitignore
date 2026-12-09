@@ -4,3 +4,4 @@ node_modules
 site
 originals
 tools/image-widths.json
+/monthly-report/
