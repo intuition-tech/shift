@@ -94,6 +94,11 @@
     }
   }
 
+  /* Половина текстовой колонки, картинка по центру группы */
+  &.half figure {
+    max-width: 50%;
+  }
+
   &.shadow img,
   &.shadow video {
     filter: drop-shadow(0px 7px 12px var(--shift__shadow-color));
@@ -184,6 +189,66 @@
 .ids .ids__sequence-item > .ids__media-group {
   margin-top: 0;
   margin-bottom: 0;
+}
+
+/* Четыре образца интерлиньяжа. В исходниках кегль уже один (~100px
+   высоты буквы), поэтому на странице у всех один масштаб: ширина
+   «фруктового» принимает за 837px. Плашки одного размера — высота
+   считается от самой высокой картинки. Подпись — figcaption снаружи
+   плашки. Вертикальные поля .roomy здесь вдвое меньше. */
+.ids .ids__sequence.typeset .ids__sequence-item > figure {
+  width: 100%;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.ids .ids__sequence.typeset .ids__example-plate {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 1.8em 4.2em 2.1em;
+
+  /* Невидимая распорка высотой «фруктового»: у всех плашек одна высота,
+     cqw здесь — ширина поля плашки, не окна. */
+  &::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: calc(100cqw * 339 / 837);
+  }
+
+  & img {
+    position: absolute;
+    left: 4.2em;
+    right: 4.2em;
+    top: 1.8em;
+    bottom: 2.1em;
+    margin: auto;
+    width: calc(100cqw * var(--src-w) / 837);
+    max-width: none;
+    height: calc(100cqw * var(--src-h) / 837);
+  }
+
+  & img[src$="leading-fruit.webp"] {
+    --src-w: 837;
+    --src-h: 339;
+  }
+
+  & img[src$="leading-rodeo.webp"] {
+    --src-w: 661;
+    --src-h: 296;
+  }
+
+  & img[src$="leading-breakfast.webp"] {
+    --src-w: 685;
+    --src-h: 268;
+  }
+
+  & img[src$="leading-tomyam.webp"] {
+    --src-w: 278;
+    --src-h: 230;
+  }
 }
 
 /* Перед подразделом h3/h4 воздуха больше, чем перед текстом; малый спейсер

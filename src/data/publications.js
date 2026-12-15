@@ -909,6 +909,34 @@ export default [
     "externalUrl": null
   },
   {
+    "slug": "dodo-pizza-typography",
+    "title": "Типографика Додо Пиццы",
+    "titleEn": "Dodo Pizza Typography",
+    "date": "2026-12-15",
+    "authors": [
+      "evgeny-revenko",
+      "alina-afonkina",
+      "anya-sheloumova",
+      "mike-semyonov",
+      "anatoly-malakhov"
+    ],
+    "contact": "evgeny-revenko",
+    "markets": [
+      "russia"
+    ],
+    "teams": [
+      "brand-design"
+    ],
+    "areas": [
+      "graphic-design"
+    ],
+    "collections": [],
+    "isNew": true,
+    "status": "published",
+    "oldUrl": null,
+    "externalUrl": null
+  },
+  {
     "slug": "how-to-prepare-an-image-for-the-catalog",
     "title": "Как сделать макет для комбо",
     "titleEn": "How to make a combo layout",
