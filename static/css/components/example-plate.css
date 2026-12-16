@@ -5,7 +5,8 @@
      <div class="ids__sequence L gap-S">…</div>
    </div>
 
-   .wide — один пример в левой трети, как первая колонка из трёх (прямой эфир). */
+   .wide — один пример в левой трети, как первая колонка из трёх (прямой эфир).
+   .roomy — поля втрое больше обычных, для текстового образца на плашке. */
 
 .ids .ids__example-plate {
   background-color: var(--ids__surface);
@@ -19,6 +20,10 @@
   & :is(.ids__sequence, .ids__media-group, figure) {
     margin-top: 0;
     margin-bottom: 0;
+  }
+
+  &.roomy {
+    padding: 3.6em 4.2em 4.2em;
   }
 
   &.wide .ids__media-group {
@@ -35,4 +40,10 @@
       width: 70%;
     }
   }
+}
+
+/* В ячейке сетки воздух даёт сетка, иначе поле плашки складывается с ним */
+.ids .ids__sequence-item .ids__example-plate {
+  margin-top: 0;
+  margin-bottom: 0;
 }
