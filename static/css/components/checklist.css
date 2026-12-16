@@ -43,4 +43,21 @@
     background-image: url("/images/ids/check.svg");
     border-color: var(--ids__hover);
   }
+
+  & span > ul {
+    margin: 0.4em 0 0;
+    padding-left: 1.2em;
+  }
+
+  & span > ul li {
+    margin-bottom: 0.25em;
+  }
+}
+
+.ids .ids__checklist > .ids__with-note {
+  margin-bottom: 0.6em;
+}
+
+.ids .ids__checklist > .ids__with-note .ids__check {
+  margin-bottom: 0;
 }

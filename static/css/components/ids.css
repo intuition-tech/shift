@@ -516,6 +516,58 @@
     }
   }
 
+  /* Теплокарта «пиццерии × дни»: шапка как в трекере Results,
+     ячейки data-heat="0…5" — зелёный градиент продаж */
+  & .ids__table-wrapper.heatmap {
+    & table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.78em;
+    }
+
+    & th,
+    & td {
+      border: var(--ids__border-width-s) solid color-mix(in srgb, var(--ids__text) 12%, transparent);
+      padding: 0.35em 0.3em;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    & thead th {
+      background: var(--shift__heatmap-header);
+      color: var(--ids__color-white);
+      font-weight: 600;
+    }
+
+    & thead th:first-child,
+    & tbody th {
+      width: 7.5em;
+      white-space: nowrap;
+    }
+
+    & tbody th {
+      text-align: left;
+      font-weight: 500;
+      background: var(--ids__background);
+    }
+
+    & td[data-heat="0"] { background: var(--ids__background); }
+    & td[data-heat="1"] { background: var(--shift__heatmap-1); }
+    & td[data-heat="2"] { background: var(--shift__heatmap-2); }
+    & td[data-heat="3"] { background: var(--shift__heatmap-3); }
+    & td[data-heat="4"] { background: var(--shift__heatmap-4); }
+    & td[data-heat="5"] { background: var(--shift__heatmap-5); }
+  }
+
+  /* Таблица сценариев: больше воздуха между столбцами */
+  & .ids__table-wrapper.scenarios {
+    & th,
+    & td {
+      padding-right: calc(var(--ids__density) * 1.4em);
+    }
+  }
+
   /* Таблица с логотипами в шапке: логотипы одной высоты, без линии между
      логотипом и названием, первая строка тела — названия полужирным */
   & .ids__table-wrapper.logos {

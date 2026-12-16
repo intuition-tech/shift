@@ -12,9 +12,10 @@
       пины — отдельной табличкой со спейсером, а у основной таблицы без
       группировки появляется заголовок «Всё-всё-всё».
    3. Фильтрация и группировка на /publications/: состояние целиком в URL
-      (?group=markets|teams|collections, ?author=…, ?market=…, ?team=…, ?area=…,
+      (      ?group=markets|teams|collections, ?author=…, ?market=…, ?team=…, ?area=…,
       ?collection=…, ?new=1). Сервер рендерит все строки по дате; скрипт
       перекладывает их в tbody, при группировке вставляет строки-подзаголовки.
+      В фильтре/группе подборки с guides в taxonomy — порядок из guides, не по дате.
       Теги-фильтры под h1 (рынки и команды) — ссылки из шаблона, скрипт
       перехватывает клик и подсвечивает активный. Локализованные имена —
       в JSON-острове #pubs-taxonomy, язык знает только шаблон. */
@@ -311,8 +312,27 @@
     return true;
   }
 
+  // Постоянный порядок подборки из taxonomy.collections[].guides; иначе — как пришло (по дате)
+  function sortByGuides(rows, guides) {
+    if (!guides || !guides.length) return rows;
+    const rank = new Map(guides.map((slug, i) => [slug, i]));
+    return [...rows].sort((a, b) => {
+      const ai = rank.has(a.dataset.slug) ? rank.get(a.dataset.slug) : guides.length;
+      const bi = rank.has(b.dataset.slug) ? rank.get(b.dataset.slug) : guides.length;
+      return ai - bi;
+    });
+  }
+
+  function collectionGuides(slug) {
+    const item = (taxonomy.groups.collections.items || []).find((t) => t.slug === slug);
+    return item && item.guides;
+  }
+
   function render(state) {
-    const rows = allRows.filter((row) => rowMatches(row, state.filters));
+    let rows = allRows.filter((row) => rowMatches(row, state.filters));
+    if (state.filters.collection) {
+      rows = sortByGuides(rows, collectionGuides(state.filters.collection));
+    }
     tbody.textContent = "";
 
     if (!state.group) {
@@ -332,9 +352,10 @@
         for (const row of members) tbody.append(row.cloneNode(true));
       };
       for (const item of group.items) {
-        const members = rows.filter((row) =>
+        let members = rows.filter((row) =>
           (row.dataset[state.group] || "").split(",").includes(item.slug)
         );
+        if (state.group === "collections") members = sortByGuides(members, item.guides);
         for (const row of members) used.add(row);
         appendGroup(item.name, members);
       }

@@ -15,6 +15,12 @@
   --shift__promo-pink: var(--ids__color-pink-400);
   --shift__promo-green: var(--ids__color-teal-500);
   --shift__promo-gray: var(--ids__color-gray-300);
+  --shift__heatmap-header: var(--ids__color-heatmap-header);
+  --shift__heatmap-1: var(--ids__color-heatmap-1);
+  --shift__heatmap-2: var(--ids__color-heatmap-2);
+  --shift__heatmap-3: var(--ids__color-heatmap-3);
+  --shift__heatmap-4: var(--ids__color-heatmap-4);
+  --shift__heatmap-5: var(--ids__color-heatmap-5);
 
   --shift__description-font: "Elma-Trio-Slanted-Web", monospace;
 

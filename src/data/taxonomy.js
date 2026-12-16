@@ -43,11 +43,24 @@ export default {
     { slug: "meme-park", ru: "Meme Park", en: "Meme Park" },
     { slug: "digital-ad-layouts", ru: "Макеты для диджитал рекламы", en: "Digital ad layouts" },
     { slug: "dodo-design-basics", ru: "Основы дизайна в контексте Додо", en: "Design basics in the Dodo context" },
-    { slug: "editorial-policy-archive", ru: "Редполитика (архив)", en: "Editorial policy (archive)" },
     { slug: "catalog-pizza-shoot", ru: "Каталожная съемка пиццы", en: "Catalog pizza photoshoot" },
     { slug: "dodo-pizzas-brand-identity", ru: "Айдентика Додо Пиццы", en: "Dodo Pizza brand identity" },
     { slug: "package", ru: "Упаковка", en: "Packaging" },
     { slug: "menu", ru: "Меню", en: "Menu" },
-    { slug: "video", ru: "Видеоролик", en: "Video" }
+    { slug: "video", ru: "Видеоролик", en: "Video" },
+    // guides — постоянный порядок в подборке (не по дате); без массива — как в общей таблице
+    {
+      slug: "collaborations",
+      ru: "Коллаборации",
+      en: "Collaborations",
+      guides: [
+        "collaborations-intro",
+        "collaborations-preparation",
+        "collaborations-implementation",
+        "collaborations-checklist",
+        "collaborations-launch",
+        "collaborations-post-analysis"
+      ]
+    }
   ]
 };

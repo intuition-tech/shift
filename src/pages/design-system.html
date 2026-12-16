@@ -321,8 +321,8 @@ searchIndex: false
 
     <div class="guide-component">
       <div class="guide-component__meta">
-        <span class="guide-tokens__row-label"><code>.ids__table-wrapper</code><br /><code>.rules</code> <code>--first-column</code><br /><code>.logos</code><br /><code>table</code></span>
-        <span class="guide-tokens__row-value">.8em<br />--ids__text (15%)</span>
+        <span class="guide-tokens__row-label"><code>.ids__table-wrapper</code><br /><code>.rules</code> <code>--first-column</code><br /><code>.logos</code><br /><code>.heatmap</code> <code>data-heat</code><br /><code>.scenarios</code><br /><code>table</code></span>
+        <span class="guide-tokens__row-value">.8em<br />--ids__text (15%)<br />--shift__heatmap-*</span>
       </div>
       <div class="guide-component__sample">
         <p class="subdued"><code>.rules</code> — таблица «правило / Нет / Да»: воздух справа от колонок, ширина первой колонки инлайн-переменной <code>--first-column</code>, <code>&lt;br&gt;</code> в ячейке даёт абзацный отступ.</p>
@@ -353,6 +353,37 @@ searchIndex: false
               <tr><td>Pizza Hut</td><td>Papa Johns</td><td>Dominos</td></tr>
               <tr><td>73 точки</td><td>47 точек</td><td>37 точек</td></tr>
               <tr><td>Фокус на продукте</td><td>Качество</td><td>Цена и выгода</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ids__space S"></div>
+        <p class="subdued"><code>.heatmap</code> — теплокарта «пиццерии × дни»; ячейки с <code>data-heat="0…5"</code>, цвета <code>--shift__heatmap-*</code>.</p>
+        <div class="ids__table-wrapper heatmap">
+          <table>
+            <thead>
+              <tr>
+                <th>Пиццерия</th>
+                <th>27.10</th>
+                <th>28.10</th>
+                <th>29.10</th>
+                <th>30.10</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Магадан-3</th>
+                <td data-heat="0">0</td>
+                <td data-heat="1">1</td>
+                <td data-heat="3">4</td>
+                <td data-heat="5">6</td>
+              </tr>
+              <tr>
+                <th scope="row">Вологда-3</th>
+                <td data-heat="1">1</td>
+                <td data-heat="2">2</td>
+                <td data-heat="0">0</td>
+                <td data-heat="3">3</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -772,7 +803,7 @@ searchIndex: false
         <span class="guide-tokens__row-value">--ids__surface</span>
       </div>
       <div class="guide-component__sample">
-        <p class="subdued">Серая подложка под ряд примеров. <code>.wide</code> — один ролик или скрин в левой трети, как первая колонка из трёх.</p>
+        <p class="subdued">Серая подложка под ряд примеров. <code>.wide</code> — один ролик или скрин в левой трети, как первая колонка из трёх. <code>.roomy</code> — поля втрое больше, для текстового образца.</p>
         <div class="ids__example-plate">
           <div class="ids__sequence L gap-S">
             <div class="ids__sequence-item"><figure><img src="/images/social-media-guidelines/post-400-aed.jpg" alt="" /></figure></div>

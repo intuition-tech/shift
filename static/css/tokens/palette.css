@@ -33,4 +33,12 @@
   --ids__color-teal-500: rgb(81, 167, 168);
   --ids__color-green-500: rgb(84, 180, 140);
   --ids__color-brown-900: rgb(35, 29, 25);
+
+  /* Теплокарта продаж (лист «Пиццерии по дням» в Results) */
+  --ids__color-heatmap-header: rgb(95, 106, 126);
+  --ids__color-heatmap-1: rgb(197, 231, 214);
+  --ids__color-heatmap-2: rgb(174, 222, 196);
+  --ids__color-heatmap-3: rgb(168, 216, 192);
+  --ids__color-heatmap-4: rgb(128, 200, 160);
+  --ids__color-heatmap-5: rgb(82, 184, 122);
 }

@@ -56,7 +56,7 @@ searchIndex: false
       "none": "{% if lang == 'ru' %}Без подборки{% else %}No collection{% endif %}",
       "items": [
         {%- for t in taxonomy.collections %}
-        { "slug": "{{ t.slug }}", "name": {{ (t.en if lang == 'en' else t.ru) | dump | safe }} }{% if not loop.last %},{% endif %}
+        { "slug": "{{ t.slug }}", "name": {{ (t.en if lang == 'en' else t.ru) | dump | safe }}{% if t.guides %}, "guides": {{ t.guides | dump | safe }}{% endif %} }{% if not loop.last %},{% endif %}
         {%- endfor %}
       ]
     }

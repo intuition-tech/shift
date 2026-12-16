@@ -909,6 +909,34 @@ export default [
     "externalUrl": null
   },
   {
+    "slug": "dodo-pizza-typography",
+    "title": "Типографика Додо Пиццы",
+    "titleEn": "Dodo Pizza Typography",
+    "date": "2026-12-15",
+    "authors": [
+      "evgeny-revenko",
+      "alina-afonkina",
+      "anya-sheloumova",
+      "mike-semyonov",
+      "anatoly-malakhov"
+    ],
+    "contact": "evgeny-revenko",
+    "markets": [
+      "russia"
+    ],
+    "teams": [
+      "brand-design"
+    ],
+    "areas": [
+      "graphic-design"
+    ],
+    "collections": [],
+    "isNew": true,
+    "status": "published",
+    "oldUrl": null,
+    "externalUrl": null
+  },
+  {
     "slug": "how-to-prepare-an-image-for-the-catalog",
     "title": "Как сделать макет для комбо",
     "titleEn": "How to make a combo layout",
@@ -1095,9 +1123,7 @@ export default [
     "areas": [
       "texts"
     ],
-    "collections": [
-      "editorial-policy-archive"
-    ],
+    "collections": [],
     "isNew": false,
     "status": "stub",
     "oldUrl": "https://shift-archive.intuition.team/texts/shift-editorial-policies",
@@ -2350,9 +2376,11 @@ export default [
     "markets": [],
     "teams": [],
     "areas": [],
-    "collections": [],
+    "collections": [
+      "collaborations"
+    ],
     "isNew": false,
-    "status": "hidden",
+    "status": "published",
     "oldUrl": "https://shift-archive.intuition.team/collaborations/intro",
     "externalUrl": null
   },
@@ -2366,9 +2394,11 @@ export default [
     "markets": [],
     "teams": [],
     "areas": [],
-    "collections": [],
+    "collections": [
+      "collaborations"
+    ],
     "isNew": false,
-    "status": "hidden",
+    "status": "published",
     "oldUrl": "https://shift-archive.intuition.team/collaborations/preparation",
     "externalUrl": null
   },
@@ -2382,10 +2412,30 @@ export default [
     "markets": [],
     "teams": [],
     "areas": [],
-    "collections": [],
+    "collections": [
+      "collaborations"
+    ],
     "isNew": false,
-    "status": "hidden",
+    "status": "published",
     "oldUrl": "https://shift-archive.intuition.team/collaborations/implementation",
+    "externalUrl": null
+  },
+  {
+    "slug": "collaborations-checklist",
+    "title": "Чеклист",
+    "titleEn": "Checklist",
+    "date": "2026-12-09",
+    "authors": [],
+    "contact": null,
+    "markets": [],
+    "teams": [],
+    "areas": [],
+    "collections": [
+      "collaborations"
+    ],
+    "isNew": false,
+    "status": "published",
+    "oldUrl": null,
     "externalUrl": null
   },
   {
@@ -2398,9 +2448,11 @@ export default [
     "markets": [],
     "teams": [],
     "areas": [],
-    "collections": [],
+    "collections": [
+      "collaborations"
+    ],
     "isNew": false,
-    "status": "hidden",
+    "status": "published",
     "oldUrl": "https://shift-archive.intuition.team/collaborations/launch",
     "externalUrl": null
   },
@@ -2414,9 +2466,11 @@ export default [
     "markets": [],
     "teams": [],
     "areas": [],
-    "collections": [],
+    "collections": [
+      "collaborations"
+    ],
     "isNew": false,
-    "status": "hidden",
+    "status": "published",
     "oldUrl": "https://shift-archive.intuition.team/collaborations/post-analysis",
     "externalUrl": null
   }
