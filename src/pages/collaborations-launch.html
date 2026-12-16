@@ -15,36 +15,25 @@ searchIndex: false
       {% if lang == 'ru' %}Первый день продаж: сверяем факт с планом, держим команды наготове и разбираем остатки в пиццериях.{% else %}The first day of sales: we check actuals against the plan, keep teams ready and sort leftovers in pizzerias.{% endif %}
     </p>
     <p>
-      {% if lang == 'ru' %}Когда продукт, продвижение и операционная подготовка уже собраны, начинается запуск. Это первый день продаж.{% else %}Once the product, promotion and operations prep are in place, launch begins. It is the first day of sales.{% endif %}
+      {% if lang == 'ru' %}Запуск начинается с первого дня продаж. На этом этапе мы ведём коммуникацию с пиццериями, отслеживаем и корректируем остатки и собираем материалы для будущей отчётности.{% else %}Launch starts on the first day of sales. At this stage we stay in touch with pizzerias, track and adjust leftovers, and collect materials for the future report.{% endif %}
     </p>
     <p>
-      {% if lang == 'ru' %}Прогноз, расчёт волны спроса и&nbsp;работа с&nbsp;аналитиками к&nbsp;этому моменту уже готовы на&nbsp;этапе <a href="/collaborations-preparation/">подготовки</a>. Во время запуска держим наготове поддержку и&nbsp;операционку, сверяем продажи с&nbsp;планом и&nbsp;с&nbsp;первого дня управляем остатками в&nbsp;пиццериях.<br>{% else %}The forecast, the demand-wave calculation and the work with analytics are already done at the <a href="/collaborations-preparation/">preparation</a> stage. Here we keep support and operations ready, check sales against the plan, and manage leftovers in pizzerias from day one.{% endif %}
+      {% if lang == 'ru' %}За&nbsp;четыре дня до&nbsp;старта коллаборации нужно проверить готовность всех команд. Что именно должны были подготовить команды&nbsp;— подробно разобрали в&nbsp;блоке про&nbsp;<a href="/collaborations-implementation/#preparing-operations">операционную подготовку</a>. Составили чек-лист, чтобы ничего не&nbsp;забыть. Справа от&nbsp;чек-листа&nbsp;— сноски со&nbsp;ссылками на&nbsp;разделы, где мы разбирали эти шаги подробнее.{% else %}Four days before the collaboration starts, we check that every team is ready. What the teams were supposed to prepare is covered in the <a href="/collaborations-implementation/#preparing-operations">operations preparation</a> block. We made a checklist so nothing is forgotten. To the right of the checklist are notes with links to the sections where these steps are covered in more detail.{% endif %}
     </p>
     <ids-nav-item id="check-that-teams-are-ready" label="{% if lang == 'ru' %}Проверяем готовность команд{% else %}Check that teams are ready{% endif %}">
-      <h2>{% if lang == 'ru' %}Чек-лист за&nbsp;4&nbsp;дня до&nbsp;старта{% else %}Checklist 4 days before launch: check that teams are ready{% endif %}</h2>
-    <div class="ids__with-note">
-      <p>
-        {% if lang == 'ru' %}Проверяем готовность команд.{% else %}By the first day of sales, customer support, partner support and operations on the ground must already be ready.{% endif %}
-      </p>
-      <div class="ids__note">
-        <p>
-          {% if lang == 'ru' %}Что именно им готовить — в блоке про операционную подготовку на этапе <a href="/collaborations-implementation/#preparing-operations">реализации</a>.{% else %}What exactly to prepare for them is in the operations-prep block at the <a href="/collaborations-implementation/#preparing-operations">implementation</a> stage.{% endif %}
-        </p>
+      <div class="ids__example-plate">
+        <h2 class="h3">{% if lang == 'ru' %}Чек-лист до старта{% else %}Checklist before the start{% endif %}</h2>
+        {% include "collaborations-checklist-items.html" %}
       </div>
-    </div>
-    {% include "collaborations-checklist-items.html" %}
     </ids-nav-item>
   <ids-nav-item id="run-the-channel-for-managers" label="{% if lang == 'ru' %}Ведём канал для управляющих{% else %}Run the channel for managers{% endif %}">
-      <h2>{% if lang == 'ru' %}Ведём канал для управляющих{% else %}Run the channel for managers{% endif %}</h2>
-  <p>
-      {% if lang == 'ru' %}Помимо поддержки, в&nbsp;большом канале управляющих создаём отдельную временную тему под&nbsp;проект. Так остаётся быстрый контакт со&nbsp;всеми пиццериями. Тему заводит Настя Федерикова из Базы Знаний&nbsp;— менеджер пишет ей заранее, обычно за&nbsp;несколько дней до&nbsp;старта.{% else %}On top of support, in the large managers’ channel we create a separate temporary thread for the project that is going live. That keeps a fast line to every pizzeria. Nastya Federikova from the knowledge base opens the thread — the manager writes to her in advance, usually a few days before launch.{% endif %}
-    </p>
+      <h2 class="h3">{% if lang == 'ru' %}Ведём канал для управляющих{% else %}Run the channel for managers{% endif %}</h2>
     <p>
       {% if lang == 'ru' %}В&nbsp;день запуска туда всегда приходит много вопросов. Менеджеру нужно оперативно на них отвечать и координировать диалоги, тегать коллег, ответственных за ту или иную часть проекта.{% else %}On launch day a lot of questions always come in there. The manager needs to answer them promptly and coordinate the threads, tagging colleagues responsible for each part of the project.{% endif %}
     </p>
     </ids-nav-item>
   <ids-nav-item id="track-sales-and-adjust-communication" label="{% if lang == 'ru' %}Отслеживаем продажи и корректируем коммуникацию{% else %}Track sales and adjust communication{% endif %}">
-      <h2>{% if lang == 'ru' %}Отслеживаем продажи и корректируем коммуникацию{% else %}Track sales and adjust communication{% endif %}</h2>
+      <h2 class="h3">{% if lang == 'ru' %}Отслеживаем продажи и корректируем коммуникацию{% else %}Track sales and adjust communication{% endif %}</h2>
   <p>
       {% if lang == 'ru' %}В&nbsp;первый день продаж смотрим, как план сходится с фактом. Для&nbsp;этого к&nbsp;запуску нужно подготовить таблицу продаж.{% else %}On the first day of sales we see how actuals meet the plan. For that we need a table by launch that tracks sales.{% endif %}
     </p>
@@ -52,7 +41,7 @@ searchIndex: false
       {% if lang == 'ru' %}Её готовит менеджер по&nbsp;<a href="https://docs.google.com/spreadsheets/d/12VCTeJ6GnzqcMBeX8SkSRwxdW5keXFvI4EPQGWOziOk/edit?pli=1&amp;gid=237413240#gid=237413240" target="_blank" rel="noopener">инструкции</a>. Таблица продаж автоматически обновляется. Продажи день в&nbsp;день система не&nbsp;показывает, актуальные цифры можно увидеть только на&nbsp;следующий день.{% else %}The manager prepares it using the <a href="https://docs.google.com/spreadsheets/d/12VCTeJ6GnzqcMBeX8SkSRwxdW5keXFvI4EPQGWOziOk/edit?pli=1&amp;gid=237413240#gid=237413240" target="_blank" rel="noopener">instructions</a>. The sales table updates automatically. The system does not show same-day sales; current numbers appear only the next day.{% endif %}
     </p>
     <p>
-      {% if lang == 'ru' %}Таблица помогает принимать решения о&nbsp;корректировке акции: усиливать продвижение и подключать дополнительные источники коммуникации или, наоборот, сократить и перенести уже запланированные анонсы и дополнительные активности. Если продажи сильно превысили прогноз, снижаем давление в маркетинговых коммуникациях. Если недобрали — усиливаем.{% else %}The table helps decide how to adjust the promo: strengthen promotion and add extra communication sources, or cut and postpone announcements and extra activity already planned. If sales have far exceeded the forecast, we ease pressure in marketing communication. If we undershot, we strengthen it.{% endif %}
+      {% if lang == 'ru' %}Таблица помогает принимать решения о&nbsp;корректировке акции: усилить продвижение и&nbsp;подключить дополнительные источники коммуникации или, наоборот, сократить и&nbsp;перенести уже запланированные анонсы и активности. Если продажи сильно превысили прогноз, снижаем давление в&nbsp;маркетинговых коммуникациях. Если недобрали&nbsp;— усиливаем.{% else %}The table helps decide how to adjust the promo: strengthen promotion and add extra communication sources, or cut and postpone announcements and extra activity already planned. If sales have far exceeded the forecast, we ease pressure in marketing communication. If we undershot, we strengthen it.{% endif %}
     </p>
     <p>
       {% if lang == 'ru' %}Вот пример такой таблицы.{% else %}Here is an example of such a table.{% endif %}
@@ -164,13 +153,13 @@ searchIndex: false
       {% if lang == 'ru' %}Небольшое отклонение от плана — нормальная часть запуска. Если же мы видим, что план и факт сильно расходятся, и это продолжается больше одного дня, — организовываем встречу с лидером проекта и внутренним отделом и вместе решаем, что делать. Если продукты продаются слишком быстро, выбираем, какие из запланированных активностей можно не проводить или убираем акцию из доставки в некоторых регионах. Если слишком медленно — запускаем дополнительные активности.{% else %}A small gap from the plan is a normal part of launch. If plan and actuals diverge sharply and that continues for more than a day, we set up a meeting with the project lead and the internal team and decide together what to do. If products sell too fast, we choose which planned activities to skip or take the promo out of delivery in some regions. If sales are too slow, we switch on extra activity.{% endif %}
     </p>
     <p>
-      {% if lang == 'ru' %}Всегда нужно отталкиваться от конкретной ситуации и реагировать в моменте, универсальной инструкции для проведения акций нет. Но есть советы, которые мы отправляем пиццериям, чтобы они могли оперативно регулировать продажи на местах сами.{% else %}We always start from the concrete situation and react in the moment; there is no universal instruction for running promos. But there are tips we send to pizzerias so they can adjust sales on the ground themselves.{% endif %}
+      {% if lang == 'ru' %}Всегда нужно отталкиваться от&nbsp;конкретной ситуации и&nbsp;реагировать в&nbsp;моменте, универсальной инструкции для&nbsp;проведения акций нет. Но&nbsp;есть советы, которые мы&nbsp;отправляем пиццериям, чтобы они могли оперативно регулировать продажи на&nbsp;местах.{% else %}We always start from the concrete situation and react in the moment; there is no universal instruction for running promos. But there are tips we send to pizzerias so they can adjust sales on the ground themselves.{% endif %}
     </p>
     <h3>
       {% if lang == 'ru' %}Подсказываем пиццериям сценарии{% else %}Scenarios for pizzerias{% endif %}
     </h3>
     <p>
-      {% if lang == 'ru' %}Остатками нужно управлять с первого дня. В статье для пиццерий заранее пишем, что делать в каждом сочетании: закончилась только упаковка, только мерч, один ингредиент или весь продукт.{% else %}Leftovers have to be managed from day one. In the pizzeria article we write in advance what to do in each combination: only packaging has run out, only merch, one ingredient, or the whole product.{% endif %}
+      {% if lang == 'ru' %}Остатками нужно управлять с&nbsp;первого дня. В&nbsp;статье для&nbsp;пиццерий (сюда нужна ссылка на полях о том, что в таком-то разделе описали, что должно быть в такой статье) заранее пишем, что делать в&nbsp;каждом сочетании: закончилась только упаковка, только мерч, один ингредиент или&nbsp;весь продукт.{% else %}Leftovers have to be managed from day one. In the pizzeria article we write in advance what to do in each combination: only packaging has run out, only merch, one ingredient, or the whole product.{% endif %}
     </p>
     <p>
       {% if lang == 'ru' %}В коллаборации Winx для этого собрали таблицу сценариев по четырём позициям: брелок, коробка, брусничный соус и чизибайтсы. Отдельно в ней указано, что делать с коммуникацией в трейде.{% else %}In the Winx collaboration we built a scenario table for this around four items: keychain, box, lingonberry sauce and cheesy bites. It also says what to do with trade communication.{% endif %}
@@ -247,7 +236,7 @@ searchIndex: false
     </p>
     </ids-nav-item>
   <ids-nav-item id="collect-the-launch-materials" label="{% if lang == 'ru' %}Собираем материалы с запуска{% else %}Collect the launch materials{% endif %}">
-      <h2>{% if lang == 'ru' %}Собираем материалы с запуска{% else %}Collect the launch materials{% endif %}</h2>
+      <h2 class="h3">{% if lang == 'ru' %}Собираем материалы с запуска{% else %}Collect the launch materials{% endif %}</h2>
   <p>
       {% if lang == 'ru' %}Они нужны для отчётности, кейсов, для работы с брендом и для лицензиара.{% else %}They are needed for reporting, cases, work with the brand and for the licensor.{% endif %}
     </p>

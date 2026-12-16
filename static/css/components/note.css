@@ -9,16 +9,20 @@
    На мобильных сноска встаёт в поток под абзацем. */
 
 .ids .ids__with-note {
-  position: relative;
+  /* Вторая колонка нулевой ширины: сноска торчит в правое поле и не
+     сужает текст, но её высота входит в ряд. Следующая сноска начинается
+     ниже и не наезжает на предыдущую. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0;
+  align-items: start;
+  container-type: inline-size;
 }
 
 .ids .ids__note {
-  position: absolute;
-  top: 0;
-  left: 100%;
-  /* Не шире правого поля публикации (--margin из publication.css)
-     минус отступ от края экрана, как у хедера */
-  width: min(30%, calc(var(--margin, 30%) - 1rem));
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  width: 30cqw;
   padding-left: 1em;
   padding-top: 0.3em;
   font-size: 0.75em;
@@ -29,9 +33,22 @@
   }
 
   @media (width < 768px) {
-    position: static;
+    grid-column: 1;
+    grid-row: auto;
     width: 100%;
     padding-left: 0;
+    padding-top: 0;
     margin-bottom: calc(var(--ids__density) * 0.6em);
+  }
+}
+
+/* Внутри серой плашки сноска начинается за её внешним краем, в поле
+   страницы. Сдвиг равен правому паддингу плашки (1.4em родителя);
+   у сноски кегль 0.75em, поэтому делитель. */
+.ids .ids__example-plate .ids__note {
+  margin-left: calc(1.4em / 0.75);
+
+  @media (width < 768px) {
+    margin-left: 0;
   }
 }
