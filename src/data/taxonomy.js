@@ -47,19 +47,6 @@ export default {
     { slug: "dodo-pizzas-brand-identity", ru: "Айдентика Додо Пиццы", en: "Dodo Pizza brand identity" },
     { slug: "package", ru: "Упаковка", en: "Packaging" },
     { slug: "menu", ru: "Меню", en: "Menu" },
-    { slug: "video", ru: "Видеоролик", en: "Video" },
-    // guides — постоянный порядок в подборке (не по дате); без массива — как в общей таблице
-    {
-      slug: "collaborations",
-      ru: "Коллаборации",
-      en: "Collaborations",
-      guides: [
-        "collaborations-intro",
-        "collaborations-preparation",
-        "collaborations-implementation",
-        "collaborations-launch",
-        "collaborations-post-analysis"
-      ]
-    }
+    { slug: "video", ru: "Видеоролик", en: "Video" }
   ]
 };
