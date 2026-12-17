@@ -57,7 +57,6 @@ export default {
         "collaborations-intro",
         "collaborations-preparation",
         "collaborations-implementation",
-        "collaborations-checklist",
         "collaborations-launch",
         "collaborations-post-analysis"
       ]

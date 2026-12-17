@@ -2421,24 +2421,6 @@ export default [
     "externalUrl": null
   },
   {
-    "slug": "collaborations-checklist",
-    "title": "Чеклист",
-    "titleEn": "Checklist",
-    "date": "2026-12-09",
-    "authors": [],
-    "contact": null,
-    "markets": [],
-    "teams": [],
-    "areas": [],
-    "collections": [
-      "collaborations"
-    ],
-    "isNew": false,
-    "status": "published",
-    "oldUrl": null,
-    "externalUrl": null
-  },
-  {
     "slug": "collaborations-launch",
     "title": "Запуск",
     "titleEn": "Launch",
