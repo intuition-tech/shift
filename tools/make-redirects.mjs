@@ -87,9 +87,6 @@ for (const [topic, [dim, slug]] of Object.entries(TOPICS)) {
 for (const topic of OTHER_TOPICS) rules.push([`/topic/${topic}`, "/publications/"]);
 // Подборка коллабораций не в таксономии — только по ссылке; старый /topic ведёт на интро.
 rules.push(["/topic/collaborations", "/collaborations-intro/"]);
-// Отдельный гайд типографики влит в визуальный стиль. Решётка в карте nginx
-// начинает комментарий, поэтому редирект на начало гайда, не на якорь раздела.
-rules.push(["/dodo-pizza-typography", "/visual-style-dodo-pizza/"]);
 
 // Проверка на дубли старых путей
 const seen = new Set();
