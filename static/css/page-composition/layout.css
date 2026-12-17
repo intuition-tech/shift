@@ -1,6 +1,9 @@
 .ids__space {
   height: var(--ids__spacer-s);
 
+  &.XS {
+    height: calc(var(--ids__spacer-s) / 2);
+  }
   &.S {
     height: var(--ids__spacer-s);
   }
