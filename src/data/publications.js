@@ -886,34 +886,6 @@ export default [
     "titleEn": "Dodo Pizza Visual Style",
     "date": "2026-10-20",
     "authors": [
-      "alina-afonkina",
-      "anya-sheloumova",
-      "evgeny-revenko",
-      "mike-semyonov",
-      "anatoly-malakhov"
-    ],
-    "contact": null,
-    "markets": [
-      "russia"
-    ],
-    "teams": [
-      "brand-design"
-    ],
-    "areas": [
-      "graphic-design"
-    ],
-    "collections": [],
-    "isNew": true,
-    "status": "published",
-    "oldUrl": "https://shift-archive.intuition.team/graphic-design/visual-style-dodo-pizza",
-    "externalUrl": null
-  },
-  {
-    "slug": "dodo-pizza-typography",
-    "title": "Типографика Додо Пиццы",
-    "titleEn": "Dodo Pizza Typography",
-    "date": "2026-12-15",
-    "authors": [
       "evgeny-revenko",
       "alina-afonkina",
       "anya-sheloumova",
@@ -933,7 +905,7 @@ export default [
     "collections": [],
     "isNew": true,
     "status": "published",
-    "oldUrl": null,
+    "oldUrl": "https://shift-archive.intuition.team/graphic-design/visual-style-dodo-pizza",
     "externalUrl": null
   },
   {
