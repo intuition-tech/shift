@@ -4,7 +4,8 @@
 // Формат:
 //   pubs    — страницы публикаций обоих языков: url, lang, slug, title, text
 //             (чистый текст страницы без мета-блока; у заглушек пустой),
-//             date, markets[], teams[] — для мета-строки в выдаче;
+//             date, markets[], teams[] — для мета-строки в выдаче.
+//             Страницы с searchIndex: false и публикации status: hidden сюда не входят;
 //   people  — авторы с публикациями: slug, name, count;
 //   tags    — рынки, команды, предметные области, подборки: dim, slug, ru, en, count;
 //   aliases — русские формы имён авторов (src/data/aliases.js).
@@ -108,7 +109,11 @@ export default {
     const bySlug = new Map(publications.map((p) => [p.slug, p]));
 
     const pubs = data.collections.all
-      .filter((item) => item.url && item.data.searchIndex !== false)
+      .filter((item) => {
+        if (!item.url || item.data.searchIndex === false) return false;
+        // Скрытая публикация открывается только по прямой ссылке
+        return bySlug.get(item.fileSlug)?.status !== "hidden";
+      })
       .map((item) => {
         const pub = bySlug.get(item.fileSlug);
         return {
