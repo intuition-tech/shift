@@ -884,7 +884,7 @@ export default [
     "slug": "visual-style-dodo-pizza",
     "title": "Визуальный стиль Додо Пиццы",
     "titleEn": "Dodo Pizza Visual Style",
-    "date": "2026-10-20",
+    "date": "2026-12-29",
     "authors": [
       "evgeny-revenko",
       "alina-afonkina",
